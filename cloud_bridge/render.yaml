@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lumi-mother-cloud-bridge
+    runtime: docker
+    dockerContext: ./cloud_bridge
+    dockerfilePath: ./cloud_bridge/Dockerfile
+    envVars:
+      - key: MOTHER_CLOUD_TOKEN
+        sync: false
+      - key: MOTHER_CLOUD_DB
+        value: /data/mother-cloud.db
+    disk:
+      name: mother-cloud-data
+      mountPath: /data
+      sizeGB: 1
